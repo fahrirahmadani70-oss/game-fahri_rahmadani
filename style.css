@@ -1,0 +1,138 @@
+/* Gaya dasar halaman; ukuran viewport penuh dan konten dipusatkan. */
+body {
+    background: #090b10;
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Ukuran canvas menyesuaikan layar sambil menjaga rasio 3:4. */
+#gameCanvas {
+    display: block;
+    width: min(600px, calc(100vw - 24px), calc((100dvh - 120px) * 0.75));
+    height: auto;
+    aspect-ratio: 3 / 4;
+    margin: 60px auto 0;
+    background: #11151b;
+    box-shadow: 0 0 16px #0008;
+    border-radius: 12px;
+}
+
+/* Baris informasi level dan nyawa di atas area permainan. */
+#ui {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(600px, calc(100vw - 24px), calc((100dvh - 120px) * 0.75));
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 18px;
+    z-index: 2;
+    user-select: none;
+}
+
+/* Latar bar HP bos dan bagian isi yang lebarnya diatur oleh game.js. */
+#bossbar-container {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(400px, calc(100vw - 48px), calc((100dvh - 120px) * 0.5));
+    height: 18px;
+    background: #292e36;
+    border-radius: 9px;
+    overflow: hidden;
+}
+#bossbar {
+    height: 100%;
+    background: #b85c5c;
+    border-radius: 9px;
+    transition: width 0.2s;
+}
+
+/* Panel pesan saat permainan jeda di kondisi menang/kalah/level selesai. */
+#overlay {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(600px, calc(100vw - 24px), calc((100dvh - 120px) * 0.75));
+    height: auto;
+    aspect-ratio: 3 / 4;
+    background: rgba(9,11,16,0.94);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    color: #fff;
+    font-size: 40px;
+    border-radius: 12px;
+}
+
+/* Overlay disembunyikan saat permainan sedang berjalan. */
+#overlay.hidden { display: none; }
+
+/* Teks pesan di tengah overlay. */
+#overlay-text {
+    max-width: 90%;
+    text-align: center;
+    white-space: pre-line;
+    margin-bottom: 30px;
+}
+
+/* Baris tombol aksi pada overlay. */
+#overlay-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Tampilan dasar dan efek hover tombol Ulang/Lanjut. */
+#overlay-actions button {
+    font-size: 22px;
+    padding: 12px 36px;
+    border: none;
+    border-radius: 8px;
+    background: #343a43;
+    color: #f1f2f4;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+#overlay-actions button:hover {
+    background: #454d58;
+}
+
+/* Tombol yang tidak sesuai kondisi permainan tidak ditampilkan. */
+#overlay-actions button[hidden] { display: none; }
+
+/* Penyesuaian untuk layar pendek agar UI dan tombol tetap muat. */
+@media (max-height: 560px) {
+    #ui {
+        top: 8px;
+        font-size: 14px;
+    }
+    #bossbar-container {
+        top: 32px;
+        height: 12px;
+    }
+    #gameCanvas {
+        margin-top: 48px;
+    }
+    #overlay {
+        top: 48px;
+        font-size: 26px;
+    }
+    #overlay-actions button {
+        padding: 8px 18px;
+        font-size: 16px;
+    }
+}

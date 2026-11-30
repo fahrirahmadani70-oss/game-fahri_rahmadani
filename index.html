@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Pengaturan dasar halaman agar tampil baik di desktop dan ponsel. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bullet Hell Shooter</title>
+    <!-- File CSS mengatur tata letak dan tampilan halaman. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Informasi permainan yang selalu terlihat selama bermain. -->
+    <div id="ui">
+        <div id="level">Level 1/3</div>
+        <div id="lives">Lives: 5</div>
+        <!-- Lebar bar ini diubah game.js sesuai sisa HP bos. -->
+        <div id="bossbar-container">
+            <div id="bossbar"></div>
+        </div>
+    </div>
+
+    <!-- Area gambar game; semua karakter dan peluru digambar melalui Canvas. -->
+    <canvas id="gameCanvas" width="600" height="800"></canvas>
+
+    <!-- Panel pesan untuk kalah, menang, atau menyelesaikan level. -->
+    <div id="overlay" class="hidden">
+        <div id="overlay-text"></div>
+        <div id="overlay-actions">
+            <!-- Tombol ditampilkan oleh game.js sesuai kondisi permainan. -->
+            <button id="restartBtn" type="button" hidden>Ulang</button>
+            <button id="continueBtn" type="button" hidden>Lanjut</button>
+        </div>
+    </div>
+
+    <!-- Script game dimuat setelah elemen HTML agar bisa langsung diakses. -->
+    <script src="game.js"></script>
+</body>
+</html>
